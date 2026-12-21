@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruthMarket — contract helper</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; line-height: 1.55; color: #1a1a2e; }
+  code { background: #f0f0f5; padding: .1rem .35rem; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #ddd; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  .tbd { color: #b45309; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>TruthMarket</h1>
+<p>AI-resolved parimutuel prediction markets on GenLayer: a creator locks a yes/no question, resolution criteria, and 1–5 authoritative sources; anyone stakes YES or NO (implied probability = pool ratio, no selling); after the close, validators fetch the sources live, pin hash-checked snapshots, and must agree exactly on YES / NO / INVALID with a verbatim citation. One bonded appeal forces a stricter recheck before claims open; INVALID, an empty winning pool, or an unresolved market past its deadline refunds everyone.</p>
+<p><strong>Network:</strong> GenLayer Studionet (testnet)<br>
+<strong>Contract address:</strong> <span class="tbd">0x64E548D037635C730DD2d343Dbe3a1A742f7674d (GenLayer Studionet) — see DEPLOYMENTS.md</span><br>
+<strong>Source:</strong> <code>contract/truth_market.py</code> (identical copy at repository root: <code>truth_market.py</code>). No constructor arguments.</p>
+<p>
+  <a href="https://studio.genlayer.com" target="_blank" rel="noreferrer">GenLayer Studio</a> ·
+  <a href="#" aria-disabled="true">Block explorer</a> <span class="tbd">(link TBD once the contract is deployed)</span>
+</p>
+<h2>Write functions</h2>
+<table><tr><th>Function</th><th>Purpose</th></tr>
+<tr><td><code>create_market(question, criteria, source_urls_json, betting_window_seconds, resolution_window_seconds, appeal_window_seconds) → u256 [payable]</code></td><td>Create a market; msg.value is optional seed liquidity split equally YES/NO. Returns the market id.</td></tr>
+<tr><td><code>stake(market_id, side) [payable]</code></td><td>Stake GEN on "YES" or "NO" before the close; accumulates per user per side.</td></tr>
+<tr><td><code>cancel_market(market_id)</code></td><td>Creator only, before any stake; seed returned.</td></tr>
+<tr><td><code>resolve(market_id)</code></td><td>Anyone, after the close: exact-agreement YES/NO/INVALID from pinned, hash-checked source snapshots, citation verified verbatim.</td></tr>
+<tr><td><code>appeal(market_id, grounds) [payable]</code></td><td>One staker, once, inside the appeal window, posting exactly 2% of the pool (cap 10 GEN).</td></tr>
+<tr><td><code>resolve_appeal(market_id)</code></td><td>Anyone: stricter recheck on freshly pinned snapshots; final. Bond refunded on a flip, forfeited to the pool otherwise.</td></tr>
+<tr><td><code>finalize(market_id)</code></td><td>Anyone, after the appeal deadline: opens claims.</td></tr>
+<tr><td><code>expire_market(market_id)</code></td><td>Anyone: unresolved past deadline → INVALID refunds; appeal recheck timeout → original outcome, bond back.</td></tr>
+<tr><td><code>claim(market_id)</code></td><td>Winner payout or refund, once per user.</td></tr>
+<tr><td><code>claim_creator_fee(market_id)</code></td><td>Creator claims 1% of the losing pool (cap 100 GEN), once.</td></tr>
+<tr><td><code>pause() / unpause()</code></td><td>Owner only; blocks new markets/stakes only, never traps funds or clocks.</td></tr>
+</table>
+<h2>View functions (JSON strings)</h2>
+<table><tr><th>Function</th><th>Returns</th></tr>
+<tr><td><code>get_market(market_id)</code></td><td>Full market record: pools, implied probabilities, outcome, citation, pinned snapshots, settlement terms, bond/fee previews.</td></tr>
+<tr><td><code>get_position(market_id, party)</code></td><td>One address's YES/NO stakes, claimed flag, payout, and claimable amount.</td></tr>
+<tr><td><code>preview_payout(market_id, side, stake_amount)</code></td><td>Hypothetical payout/profit/multiple if you stake now and win.</td></tr>
+<tr><td><code>get_platform_stats()</code></td><td>Platform counters and totals, incl. next_market_id.</td></tr>
+<tr><td><code>get_config()</code></td><td>Every limit, window range, and fee/bond parameter a frontend needs.</td></tr>
+</table>
+<p>Full documentation: <code>README.md</code> · Design rationale: <code>DECISIONS.md</code></p>
+</body>
+</html>
