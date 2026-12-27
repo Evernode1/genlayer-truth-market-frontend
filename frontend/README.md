@@ -21,7 +21,7 @@ npm run dev
 ```
 
 **Deployment status:** deployed on GenLayer Studionet at
-`0x64E548D037635C730DD2d343Dbe3a1A742f7674d` (see `../DEPLOYMENTS.md`),
+`0x990A4A9FDEcccD63b1d24135b9482b8e391D17ad` (see `../DEPLOYMENTS.md`),
 which is the built-in `DEFAULT_ADDRESS` in `src/genlayer.js`.
 `VITE_CONTRACT_ADDRESS` in the hosting environment overrides it.
 

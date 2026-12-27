@@ -4,7 +4,7 @@ import { TransactionStatus } from "genlayer-js/types";
 
 // Deployed TruthMarket on GenLayer Studionet (see DEPLOYMENTS.md).
 // VITE_CONTRACT_ADDRESS in the hosting environment overrides this default.
-export const DEFAULT_ADDRESS = "0x64E548D037635C730DD2d343Dbe3a1A742f7674d";
+export const DEFAULT_ADDRESS = "0x990A4A9FDEcccD63b1d24135b9482b8e391D17ad";
 export const ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS || DEFAULT_ADDRESS;
 export const IS_DEPLOYED = /^0x[0-9a-fA-F]{40}$/.test(ADDRESS) && !/^0x0{40}$/.test(ADDRESS);
 const NET = import.meta.env.VITE_GENLAYER_NETWORK || "studionet";

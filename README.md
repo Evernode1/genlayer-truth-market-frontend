@@ -25,7 +25,7 @@ can never block resolution, appeals, or claims.
 | | |
 | --- | --- |
 | Network | GenLayer Studionet (testnet) |
-| Contract address | `0x64E548D037635C730DD2d343Dbe3a1A742f7674d` (GenLayer Studionet) — see `DEPLOYMENTS.md` |
+| Contract address | `0x990A4A9FDEcccD63b1d24135b9482b8e391D17ad` (GenLayer Studionet) — see `DEPLOYMENTS.md` |
 | Contract source | `contract/truth_market.py` (identical copy at the repository root: `truth_market.py`; canonical repo: `genlayer-truth-market`) |
 | Constructor arguments | None |
 | Frontend | `frontend/` — Vite + React + `genlayer-js`, built-in (burner) + browser wallets, same-origin `/api/rpc` proxy |

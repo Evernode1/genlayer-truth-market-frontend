@@ -341,6 +341,18 @@ class TruthMarketTest(unittest.TestCase):
                  "citation": {"url_index": 0,
                               "quote": "a quote that is not there"}},
                 snapshots)
+        with self.assertRaises(_UserError):  # case-mismatched quote
+            tm._normalize_verdict(
+                {"outcome": "YES",
+                 "citation": {"url_index": 0,
+                              "quote": QUOTE_YES.upper()}},
+                snapshots)
+        spaced = tm._normalize_verdict(
+            {"outcome": "YES",
+             "citation": {"url_index": 0,
+                          "quote": "the  rocket\nlifted   off successfully on 28 December"}},
+            snapshots)
+        self.assertEqual(spaced["citation"]["quote"], QUOTE_YES)
         with self.assertRaises(_UserError):  # YES without citation
             tm._normalize_verdict({"outcome": "YES"}, snapshots)
         with self.assertRaises(_UserError):  # bad outcome

@@ -465,8 +465,8 @@ def _normalize_citation(raw, outcome: str, snapshots: list) -> dict:
     """Validate a verdict citation against the pinned snapshots.
 
     YES/NO must cite {url_index, quote} with a 10-200 char quote that
-    appears verbatim in that snapshot's excerpt after whitespace
-    normalisation, case-insensitively. INVALID may cite "none"
+    appears verbatim (case-sensitive) in that snapshot's excerpt
+    after whitespace normalisation of both quote and excerpt. INVALID may cite "none"
     (silence cannot be quoted) or a quote showing the ambiguity.
     """
     if outcome == "INVALID" and (raw is None or raw == "none"
@@ -489,7 +489,8 @@ def _normalize_citation(raw, outcome: str, snapshots: list) -> dict:
     quote = " ".join(_strip_delimiters(quote).split())
     if len(quote) < 10 or len(quote) > MAX_QUOTE_CHARS:
         _fail("citation quote length out of range")
-    if quote.lower() not in snapshot["excerpt"].lower():
+    excerpt = " ".join(snapshot["excerpt"].split())
+    if quote not in excerpt:
         _fail("citation quote is not in the pinned snapshot")
     return {"url_index": url_index, "quote": quote}
 
